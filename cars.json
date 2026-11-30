@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cyclone-magnum",
+    "name": "Cyclone Magnum",
+    "factory": "createMagnumModel",
+    "modelFile": "model.js"
+  },
+  {
+    "id": "hurricane-sonic",
+    "name": "Hurricane Sonic",
+    "factory": "createHurricaneSonicModel",
+    "modelFile": "models/hurricane-sonic.js"
+  },
+  {
+    "id": "neo-tridagger-zmc",
+    "name": "Neo-Tridagger ZMC",
+    "factory": "createNeoTridaggerModel",
+    "modelFile": "models/neo-tridagger-zmc.js"
+  },
+  {
+    "id": "spin-cobra",
+    "name": "Spin Cobra",
+    "factory": "createSpinCobraModel",
+    "modelFile": "models/spin-cobra.js"
+  },
+  {
+    "id": "proto-saber-evolution",
+    "name": "Proto-Saber Evolution",
+    "factory": "createProtoSaberModel",
+    "modelFile": "models/proto-saber-evolution.js"
+  }
+]
