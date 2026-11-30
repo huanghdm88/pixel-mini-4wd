@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1420">
+  <title>PIXEL MINI 4WD</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/pixel-circuit.svg">
+  <link rel="stylesheet" href="./race.css">
+  <link rel="stylesheet" href="./garage-preview.css">
+</head>
+<body>
+  <main id="race-stage" aria-label="PIXEL MINI 4WD racing game">
+    <canvas id="game" aria-label="Racing circuit. Use the arrow keys or WASD to drive, Space for your car's power, Q to change camera and Escape to pause." tabindex="0"></canvas>
+    <header class="broadcast-header">
+      <a class="brand" href="./" aria-label="PIXEL MINI 4WD home"><img class="brand-symbol" alt="" src="./assets/pixel-circuit.svg" width="52" height="52"><span class="brand-copy">PIXEL MINI 4WD</span></a>
+      <div class="global-tools">
+        <div id="camera-picker" class="camera-picker">
+          <button id="camera" class="camera-button" type="button" aria-label="Choose race camera" aria-controls="camera-options" aria-expanded="false" aria-keyshortcuts="Q" title="Choose race camera (Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="13" r="3"/></svg><span>Chase</span><kbd aria-hidden="true">Q</kbd></button>
+          <div id="camera-options" class="camera-options" role="group" aria-label="Race camera views" hidden></div>
+        </div>
+        <button id="sound" class="utility-button icon-button" type="button" aria-label="Mute sound" aria-pressed="true" title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4V5Z M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
+      </div>
+    </header>
+
+    <section id="events" class="events-panel" aria-labelledby="events-title">
+      <div class="event-brief">
+        <h1 id="events-title">Grand <em>Prix</em></h1>
+        <div class="event-description" aria-live="polite">
+          <h2 id="event-title">Rio Coast</h2>
+          <p id="event-description">Select a circuit to inspect its route.</p>
+        </div>
+        <button id="event-continue" class="button-primary" type="button">Choose car <span aria-hidden="true">→</span></button>
+        <div class="event-tools">
+          <button id="screen-edit" class="utility-button" type="button" aria-label="Edit circuit screens" aria-haspopup="dialog" aria-controls="screen-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg><span>Edit circuit screens</span></button>
+        </div>
+      </div>
+      <section class="event-catalog" aria-labelledby="calendar-title">
+        <div class="event-lane-heading">
+          <h2 id="calendar-title">Select circuit</h2>
+          <div class="event-lane-arrows">
+            <button id="events-prev" type="button" class="utility-button icon-button" aria-label="Previous circuits">←</button>
+            <button id="events-next" type="button" class="utility-button icon-button" aria-label="Next circuits">→</button>
+          </div>
+        </div>
+        <div id="event-list" class="event-list" role="group" aria-label="Choose the racing circuit"></div>
+      </section>
+    </section>
+
+    <section id="garage" class="garage-panel" aria-labelledby="garage-title" hidden>
+      <div class="garage-toolbar">
+        <button id="events-back" class="utility-button" type="button"><span aria-hidden="true">←</span> Back to track selection</button>
+        <span class="eyebrow session-badge">3 LAPS</span>
+      </div>
+      <h1 id="garage-title">Rio Coast</h1>
+      <div class="selection-heading"><h2>Pick your machine</h2></div>
+      <div id="car-list" class="car-list" role="group" aria-label="Choose your race car"></div>
+      <div class="power-brief"><span class="power-glyph" aria-hidden="true">↗</span><div><h3 id="power-name">Signature power</h3><p id="power-description">Select a car to see its special ability.</p></div></div>
+      <div class="launch-row"><button id="start" class="button-primary" type="button">Start race <span aria-hidden="true">→</span></button><label class="auto-option"><input id="auto-throttle" type="checkbox" checked><span>Auto throttle</span></label></div>
+      <p class="drive-help"><span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Drive</span><span><kbd>Space</kbd> Power</span><span><kbd>Q</kbd> Camera</span><span><kbd>Esc</kbd> Pause</span></p>
+      <p class="mobile-help">Use the arrows to steer. Hold Brake to slow down.</p>
+    </section>
+
+    <section id="hud" class="race-hud" aria-label="Race telemetry" hidden>
+      <div class="hud-top"><span class="eyebrow">ON TRACK</span><button id="pause" class="utility-button icon-button" type="button" aria-label="Pause race" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+      <div class="standing hud-stat"><span class="stat-label">POSITION</span><strong id="position">1 / 5</strong></div>
+      <div class="lap-stat hud-stat"><span class="stat-label">LAP</span><strong id="lap">1 / 3</strong></div>
+      <div class="time-stat hud-stat"><span class="stat-label">TIME</span><strong id="race-time">00:00.00</strong></div>
+      <div class="speed-stat hud-stat"><span class="stat-label">SPEED <span class="unit">KM/H</span></span><strong id="speed">0</strong></div>
+      <div class="charge-stat"><label class="stat-label" for="charge">POWER</label><progress id="charge" max="1" value="1" aria-label="Special power charge"></progress><span id="power-indicator">READY · SPACE</span></div>
+    </section>
+
+    <canvas id="race-map" width="120" height="144" aria-label="Circuit map" hidden></canvas>
+    <span id="broadcast-status" class="visually-hidden" role="status"></span>
+    <div id="status" class="race-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="camera-notice" class="camera-notice" role="status" hidden></div>
+
+    <section id="pause-panel" class="center-panel" aria-labelledby="pause-title" hidden>
+      <p class="eyebrow">PIT STOP</p><h2 id="pause-title">Take a breath.</h2><p class="panel-copy">Your race is paused.</p>
+      <div class="panel-actions"><button id="resume" class="button-primary" type="button">Resume race <span aria-hidden="true">→</span></button><button id="restart" class="button-secondary" type="button">Restart race</button><button id="screen-edit-pause" class="button-secondary" type="button" aria-haspopup="dialog" aria-controls="screen-dialog">Edit circuit screens</button><button id="back" class="button-text" type="button">Back to garage</button><button id="pause-events" class="button-text" type="button">Change circuit</button></div>
+    </section>
+
+    <section id="results" class="center-panel results-panel" aria-labelledby="results-title" hidden>
+      <p class="eyebrow">CHEQUERED FLAG</p><h2 id="results-title">Across the line.</h2>
+      <div class="result-rank"><strong id="result-rank">1st</strong><span>FINAL POSITION</span></div>
+      <dl class="result-times"><div><dt>Race time</dt><dd id="result-time">00:00.00</dd></div><div><dt>Best lap</dt><dd id="result-best">00:00.00</dd></div></dl>
+      <div class="panel-actions"><button id="retry" class="button-primary" type="button">Race again <span aria-hidden="true">↗</span></button><button id="replay" class="button-secondary" type="button">Watch highlights</button><button id="result-back" class="button-text" type="button">Back to garage</button></div>
+    </section>
+
+    <section id="intro" class="cinematic-bar" aria-label="Circuit construction" hidden>
+      <div class="intro-caption">
+        <span class="eyebrow">CIRCUIT CONSTRUCTION</span>
+        <strong id="intro-shot" aria-live="polite">Site foundations</strong>
+      </div>
+      <button id="intro-skip" class="utility-button" type="button" aria-keyshortcuts="Escape">Skip intro <span aria-hidden="true">→</span></button>
+      <progress id="intro-progress" value="0" max="1" aria-label="Circuit construction progress"></progress>
+    </section>
+    <section id="replay-controls" class="replay-controls" aria-label="Race replay controls" hidden>
+      <div class="replay-caption">
+        <span class="eyebrow">RACE HIGHLIGHTS</span>
+        <strong id="replay-label">The moments that mattered</strong>
+        <span id="replay-camera-label"></span>
+      </div>
+      <div class="replay-buttons">
+        <button id="replay-toggle" class="utility-button" type="button" aria-label="Pause replay">Pause</button>
+        <button id="replay-exit" class="utility-button" type="button">Exit replay</button>
+      </div>
+    </section>
+
+    <div id="touch-controls" class="touch-controls" aria-label="Touch driving controls" hidden>
+      <div class="touch-steer"><button data-control="left" type="button" aria-label="Steer left">←</button><button data-control="right" type="button" aria-label="Steer right">→</button></div>
+      <div class="touch-drive"><button data-control="throttle" class="touch-throttle" type="button" aria-label="Accelerate"><span aria-hidden="true">↑</span><small>GO</small></button><button data-control="brake" class="touch-brake" type="button" aria-label="Brake"><span aria-hidden="true">↓</span><small>BRAKE</small></button><button data-control="power" class="touch-power" type="button" aria-label="Use special power"><span aria-hidden="true">↗</span><small>POWER</small></button></div>
+    </div>
+
+    <dialog id="screen-dialog" aria-labelledby="screen-dialog-title">
+      <form id="screen-form">
+        <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOUR CIRCUIT</p><h2 id="screen-dialog-title">Circuit screens</h2><p id="screen-summary" class="screen-summary"></p></div><button id="screen-cancel" class="utility-button icon-button" type="button" aria-label="Close screen editor">×</button></div>
+        <canvas id="screen-preview" width="384" height="128" aria-label="Preview of the track screen design"></canvas>
+        <div class="screen-fields"><label>Headline<input id="screen-title" type="text" maxlength="32" placeholder="Your team name" autocomplete="off"></label><label>Second line<input id="screen-subtitle" type="text" maxlength="46" placeholder="Your message to the grid" autocomplete="off"></label></div>
+        <div class="screen-options"><label class="color-option">Accent color<input id="screen-color" type="color" value="#54e3ce"></label><label class="file-option">Add an image<input id="screen-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span>PNG, JPG, WebP, GIF or AVIF</span></label></div>
+        <p id="screen-message" class="screen-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions"><div class="screen-helpers"><button id="screen-reset" class="button-text" type="button">Reset design</button><button id="screen-remove-image" class="button-text" type="button">Remove image</button></div><button id="screen-save" class="button-primary" type="submit">Save screen <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
